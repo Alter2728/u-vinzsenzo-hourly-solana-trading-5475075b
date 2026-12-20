@@ -21,7 +21,10 @@ answers every batch with orders decided only from bars already seen:
   next bar, without waiting for the rebalance.
 * Late in the window, if fewer than twelve orders have been sent,
   small probe orders keep the minimum-trade guardrail satisfied
-  even in a dead tape.
+  even in a dead tape.  This guardrail probe (a fixed small buy,
+  throttled to at most one every four bars) is separate from the
+  trend-gate probe above, which is a reduced 6% rebalance target
+  chosen by score, not by order count.
 
 Orders fill at the next bar's open (one-bar latency), so sells in a
 reply never fund buys in the same reply; the bot sizes buys from
